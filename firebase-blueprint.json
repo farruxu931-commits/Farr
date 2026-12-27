@@ -1,0 +1,229 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII student profile and study preferences for adaptive IELTS coaching.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "targetBand": { "type": "number", "description": "Target IELTS overall band score (5.0 to 9.0)." },
+        "examDate": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "dailyWordGoal": { "type": "number", "description": "Target number of vocabulary reviews per day (5 to 30)." },
+        "preferredTopics": { "type": "array", "description": "Up to 8 preferred academic reading topics." },
+        "starterSeeded": { "type": "boolean" },
+        "streakDays": { "type": "number" },
+        "lastStudyDate": { "type": "string", "minLength": 0, "maxLength": 16, "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "totalReadingCompleted": { "type": "number" },
+        "totalReviewsCompleted": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "targetBand",
+        "examDate",
+        "dailyWordGoal",
+        "preferredTopics",
+        "starterSeeded",
+        "streakDays",
+        "lastStudyDate",
+        "totalReadingCompleted",
+        "totalReviewsCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII record containing student email address.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "VocabItem": {
+      "title": "VocabItem",
+      "description": "A vocabulary word tracked in the student's spaced-repetition memory system.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "word": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "partOfSpeech": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "definition": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "exampleSentence": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "collocations": { "type": "array", "description": "Up to 6 collocation strings." },
+        "synonyms": { "type": "array", "description": "Up to 6 synonym strings." },
+        "commonMistake": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "memoryHook": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "bandLevel": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "masteryLevel": { "type": "number", "description": "0 (New) to 5 (Mastered)." },
+        "easeFactor": { "type": "number" },
+        "intervalDays": { "type": "number" },
+        "repetitions": { "type": "number" },
+        "lapses": { "type": "number" },
+        "timesSeenInReading": { "type": "number" },
+        "timesCorrect": { "type": "number" },
+        "timesIncorrect": { "type": "number" },
+        "nextReviewAtMs": { "type": "number" },
+        "lastReviewedAtMs": { "type": "number" },
+        "source": { "type": "string", "enum": ["starter", "reading", "manual"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "word",
+        "partOfSpeech",
+        "definition",
+        "exampleSentence",
+        "collocations",
+        "synonyms",
+        "commonMistake",
+        "memoryHook",
+        "topic",
+        "bandLevel",
+        "masteryLevel",
+        "easeFactor",
+        "intervalDays",
+        "repetitions",
+        "lapses",
+        "timesSeenInReading",
+        "timesCorrect",
+        "timesIncorrect",
+        "nextReviewAtMs",
+        "lastReviewedAtMs",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MistakeRecord": {
+      "title": "MistakeRecord",
+      "description": "Recurring vocabulary, spelling, grammar, collocation, or reading inference mistake.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["vocabulary", "spelling", "grammar", "reading_inference", "collocation"] },
+        "targetWord": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "promptContext": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "studentAnswer": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "correctAnswer": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "patternSummary": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "memoryTip": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "occurrences": { "type": "number" },
+        "lastOccurredAtMs": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "category",
+        "targetWord",
+        "promptContext",
+        "studentAnswer",
+        "correctAnswer",
+        "patternSummary",
+        "memoryTip",
+        "occurrences",
+        "lastOccurredAtMs",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReadingSession": {
+      "title": "ReadingSession",
+      "description": "Adaptive IELTS reading exercise generated around the student's memory profile.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "bandTarget": { "type": "number" },
+        "passage": { "type": "string", "minLength": 1, "maxLength": 6000 },
+        "recycledWords": { "type": "array", "description": "Up to 12 target vocabulary words woven into the passage." },
+        "targetMistakeNote": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "questionsCount": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["in_progress", "completed"] },
+        "completedAtMs": { "type": "number" },
+        "questions": { "type": "array", "description": "Up to 8 structured IELTS reading questions." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "topic",
+        "bandTarget",
+        "passage",
+        "recycledWords",
+        "targetMistakeNote",
+        "questionsCount",
+        "correctCount",
+        "status",
+        "completedAtMs",
+        "questions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReviewLog": {
+      "title": "ReviewLog",
+      "description": "Append-only event log powering retention progress charts and spaced repetition history.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "wordId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "word": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "activityType": { "type": "string", "enum": ["vocab_review", "spelling_check", "reading_exposure", "reading_answer"] },
+        "rating": { "type": "string", "enum": ["again", "hard", "good", "easy", "correct", "incorrect"] },
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "wordId",
+        "word",
+        "activityType",
+        "rating",
+        "dateKey",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student study profile and aggregate counters (strict owner access, no PII)."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document storing the authenticated user's email address."
+    },
+    "/users/{userId}/vocab/{wordId}": {
+      "schema": { "$ref": "#/entities/VocabItem" },
+      "description": "Student's personal vocabulary memory vault with SM-2 scheduling metrics."
+    },
+    "/users/{userId}/mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/MistakeRecord" },
+      "description": "Log of recurring student mistakes used to personalize feedback and future passages."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ReadingSession" },
+      "description": "Generated adaptive IELTS reading sessions and outcomes."
+    },
+    "/users/{userId}/reviewLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ReviewLog" },
+      "description": "Chronological learning events for progress analytics and streak calculation."
+    }
+  }
+}

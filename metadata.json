@@ -1,0 +1,6 @@
+{
+  "name": "Recall IELTS",
+  "description": "Adaptive IELTS AI coach that remembers your vocabulary and recurring mistakes, weaving past learning into daily reading exercises, spaced reviews, and personalized tutor explanations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
